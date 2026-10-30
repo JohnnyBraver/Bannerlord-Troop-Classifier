@@ -46,8 +46,24 @@ namespace TroopClassifier
             return role;
         }
 
-        // TODO: Expose a method to get all possible roles for a character's equipment sets (e.g. IEnumerable<TroopRole> ClassifyAll(BasicCharacterObject troop)),
-        // or support a parameter/mode for classification (e.g., strict matching where any loadout outside allowed set rejects recruitment).
+        /// <summary>All distinct roles possible from the troop's battle equipment variants.</summary>
+        public static IReadOnlyCollection<TroopRole> ClassifyAll(BasicCharacterObject? troop)
+        {
+            var roles = new HashSet<TroopRole>();
+            if (troop == null) return new[] { TroopRole.LightInfantry };
+            if (troop.BattleEquipments != null)
+                foreach (var equipment in troop.BattleEquipments)
+                    if (equipment != null)
+                        roles.Add(Classify(equipment[EquipmentIndex.Horse].Item != null, Inspect(slot => equipment[slot].Item)));
+            if (roles.Count == 0 && troop.Equipment != null)
+                roles.Add(Classify(troop.Equipment[EquipmentIndex.Horse].Item != null, Inspect(slot => troop.Equipment[slot].Item)));
+            if (roles.Count == 0) roles.Add(TroopRole.LightInfantry);
+            var result = new TroopRole[roles.Count];
+            roles.CopyTo(result);
+            Array.Sort(result);
+            return result;
+        }
+
         public static TroopRole Classify(BasicCharacterObject? troop)
         {
             if (troop == null)
