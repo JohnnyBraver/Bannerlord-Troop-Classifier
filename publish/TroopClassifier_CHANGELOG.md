@@ -1,5 +1,12 @@
 # Changelog - Troop Classifier
 
+## [v0.3.0]
+
+### Added
+
+- **Lancer role**. Mounted troops with a polearm that supports couching can be classified as Lancers. Mounted bow, crossbow, sling, and throwing loadouts keep their existing ranged roles.
+- **Equipment variant API**. `ClassifyAll` returns the distinct roles a troop can fill across its battle equipment variants. Formation Manager uses this to check profile coverage for mixed loadouts.
+
 ## [v0.2.0] - 2026-07-18
 
 ### Added

@@ -22,7 +22,8 @@ namespace TroopClassifier
         HorseArcher,
         PikeInfantry,
         SpearInfantry,
-        MountedSkirmisher
+        MountedSkirmisher,
+        Lancer
     }
 
     /// <summary>
@@ -120,7 +121,7 @@ namespace TroopClassifier
                 if (loadout.HasThrowing)
                     return TroopRole.MountedSkirmisher;
 
-                return TroopRole.MeleeCavalry;
+                return loadout.HasCouchablePolearm ? TroopRole.Lancer : TroopRole.MeleeCavalry;
             }
 
             if (loadout.HasBow || loadout.HasSling) return TroopRole.FootArcher;
@@ -161,6 +162,12 @@ namespace TroopClassifier
                     if (IsPike(itemId, itemName, weapon)) loadout.HasPike = true;
                     if (IsLargeSwingable(weapon)) loadout.HasLargeSwingable = true;
                     if (IsSpear(itemId, itemName, weapon)) loadout.HasSpear = true;
+                    if (!loadout.HasCouchablePolearm && weapon.IsPolearm && !string.IsNullOrEmpty(weapon.ItemUsage))
+                    {
+                        const ItemObject.ItemUsageSetFlags couchFlags =
+                            ItemObject.ItemUsageSetFlags.RequiresMount | ItemObject.ItemUsageSetFlags.PassiveUsage;
+                        loadout.HasCouchablePolearm = (MBItem.GetItemUsageSetFlags(weapon.ItemUsage) & couchFlags) == couchFlags;
+                    }
                     if (weapon.IsRangedWeapon && weapon.WeaponClass != WeaponClass.Bow && weapon.WeaponClass != WeaponClass.Crossbow && weapon.WeaponClass != WeaponClass.Sling)
                         loadout.HasThrowing = true;
                 }
@@ -227,8 +234,9 @@ namespace TroopClassifier
         {
             switch (role)
             {
-                case TroopRole.HorseArcher: return 11;
-                case TroopRole.MountedSkirmisher: return 10;
+                case TroopRole.HorseArcher: return 12;
+                case TroopRole.MountedSkirmisher: return 11;
+                case TroopRole.Lancer: return 10;
                 case TroopRole.MeleeCavalry: return 9;
                 case TroopRole.FootArcher: return 8;
                 case TroopRole.Crossbowman: return 7;
@@ -251,6 +259,7 @@ namespace TroopClassifier
             public bool HasLargeSwingable { get; set; }
             public bool HasSpear { get; set; }
             public bool HasThrowing { get; set; }
+            public bool HasCouchablePolearm { get; set; }
             public int JavelinStacks { get; set; }
             public int OccupiedWeaponSlots { get; set; }
             public List<string> WeaponItemIds { get; } = new List<string>();
