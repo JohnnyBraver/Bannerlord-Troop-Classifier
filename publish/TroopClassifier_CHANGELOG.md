@@ -1,6 +1,6 @@
 # Changelog - Troop Classifier
 
-## [v0.3.0]
+## [v0.3.0] - 2026-12-05
 
 ### Added
 
