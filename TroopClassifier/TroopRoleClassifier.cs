@@ -23,7 +23,10 @@ namespace TroopClassifier
         PikeInfantry,
         SpearInfantry,
         MountedSkirmisher,
-        Lancer
+        Lancer,
+        Slinger,
+        MountedCrossbowman,
+        MountedSlinger
     }
 
     /// <summary>
@@ -115,7 +118,13 @@ namespace TroopClassifier
         {
             if (isMounted)
             {
-                if (loadout.HasBow || loadout.HasCrossbow || loadout.HasSling)
+                if (loadout.HasSling)
+                    return TroopRole.MountedSlinger;
+
+                if (loadout.HasCrossbow)
+                    return TroopRole.MountedCrossbowman;
+
+                if (loadout.HasBow)
                     return TroopRole.HorseArcher;
 
                 if (loadout.HasThrowing)
@@ -124,7 +133,8 @@ namespace TroopClassifier
                 return loadout.HasCouchablePolearm ? TroopRole.Lancer : TroopRole.MeleeCavalry;
             }
 
-            if (loadout.HasBow || loadout.HasSling) return TroopRole.FootArcher;
+            if (loadout.HasSling) return TroopRole.Slinger;
+            if (loadout.HasBow) return TroopRole.FootArcher;
             if (loadout.HasCrossbow) return TroopRole.Crossbowman;
             if (loadout.HasPike) return TroopRole.PikeInfantry;
             if (loadout.HasLargeSwingable) return TroopRole.ShockInfantry;
@@ -234,18 +244,21 @@ namespace TroopClassifier
         {
             switch (role)
             {
+                case TroopRole.MountedCrossbowman: return 13;
+                case TroopRole.MountedSlinger: return 14;
                 case TroopRole.HorseArcher: return 12;
                 case TroopRole.MountedSkirmisher: return 11;
                 case TroopRole.Lancer: return 10;
                 case TroopRole.MeleeCavalry: return 9;
-                case TroopRole.FootArcher: return 8;
-                case TroopRole.Crossbowman: return 7;
-                case TroopRole.PikeInfantry: return 6;
-                case TroopRole.ShockInfantry: return 5;
-                case TroopRole.Skirmisher: return 4;
-                case TroopRole.SpearInfantry: return 3;
-                case TroopRole.ShieldInfantry: return 2;
-                default: return 1;
+                case TroopRole.Slinger: return 8;
+                case TroopRole.FootArcher: return 7;
+                case TroopRole.Crossbowman: return 6;
+                case TroopRole.PikeInfantry: return 5;
+                case TroopRole.ShockInfantry: return 4;
+                case TroopRole.Skirmisher: return 3;
+                case TroopRole.SpearInfantry: return 2;
+                case TroopRole.ShieldInfantry: return 1;
+                default: return 0;
             }
         }
 

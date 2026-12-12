@@ -1,5 +1,17 @@
 # Changelog - Troop Classifier
 
+## [v0.4.0] - 2026-12-12
+
+### Added
+
+- **Slinger role**. Foot troops using slings have a distinct `Slinger` role.
+- **Mounted Slinger role**. Mounted troops using slings have a distinct `MountedSlinger` role.
+- **Mounted Crossbowman role**. Mounted crossbow users are classified separately from bow-using `HorseArcher` troops.
+
+### Changed
+
+- **Mounted slingers** now classify as `MountedSlinger` instead of `HorseArcher`, keeping sling users distinct from other mounted ranged roles.
+
 ## [v0.3.0] - 2026-12-05
 
 ### Added
