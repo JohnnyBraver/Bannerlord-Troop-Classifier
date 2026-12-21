@@ -19,3 +19,9 @@ shared role contract and equipment rules.
 
 Install this module alongside any mod that declares it as a requirement, then
 enable it before those mods in the Bannerlord launcher.
+
+## Release tooling
+
+Run `../scripts/package.ps1 -Repository . -OutputDirectory ../.tmp/packages`
+from this checkout in PowerShell 7.3+ to build a preview ZIP without deploying.
+Version checks and tagging use the [shared environment scripts](https://github.com/JohnnyBraver/Bannerlord-Dev-Environment#check-tag-and-package-a-module).
