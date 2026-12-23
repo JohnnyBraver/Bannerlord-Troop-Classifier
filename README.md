@@ -15,6 +15,9 @@ The module has no settings and does not change gameplay by itself. Consumer mods
 own their UI, saved configuration, and behaviour; Troop Classifier owns only the
 shared role contract and equipment rules.
 
+Mod authors can start with the [developer guide](DEVELOPER.md) for build and
+reference instructions, C# examples, role precedence and diagnostics.
+
 ## Installation
 
 Install this module alongside any mod that declares it as a requirement, then
